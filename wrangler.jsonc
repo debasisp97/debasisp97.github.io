@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers config. "name" must match the Worker's name in the dashboard.
+  "name": "myblog",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Lets Cloudflare build a preview for branches other than main.
+  "previews": {}
+}
