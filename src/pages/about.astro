@@ -1,20 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, skills } from '../data/site';
+import { site, skills, focus } from '../data/site';
+import { isPlaceholder } from '../utils/notes';
+const email = isPlaceholder(site.email) ? null : site.email;
+const linkedin = isPlaceholder(site.links.linkedin) ? null : site.links.linkedin;
 ---
 <Base title="About">
-  <section>
+  <section style="margin-top:56px;max-width:72ch">
+    <span class="eyebrow"><span class="dot"></span>About</span>
     <h1>About me</h1>
-    <p>I'm a data scientist working on machine learning and data-driven problem solving. My interests are applied machine learning, deep learning and generative AI systems.</p>
-    <p>This site is my living knowledge base and portfolio.</p>
-    <!-- TODO: add the kind of role you want next, and one human detail about you. -->
+    <p class="pitch">I'm a data scientist working on machine learning and data-driven problem solving, with a current focus on LLMs, retrieval-augmented generation and ML system design.</p>
+    <p>This site is my living knowledge base and portfolio. I write up what I learn, from Databricks ML workflows to the LLM stack, so the notes double as proof of how I think about a problem.</p>
+    <!-- TODO: add the kind of role you want next, education, any certification you hold, and one human detail. -->
+  </section>
+  <section>
+    <h2>What I focus on</h2>
+    <div class="grid">{focus.map((f) => <div class="card"><h3>{f.title}</h3><p>{f.text}</p></div>)}</div>
+  </section>
+  <section>
     <h2>Skills</h2>
     <div class="grid">
       {Object.entries(skills).map(([group, items]) => (
-        <div class="card"><h3>{group}</h3><div class="tags">{items.map((s) => <span class="tag">{s}</span>)}</div></div>
+        <div class="card"><h3>{group}</h3><div class="tags" style="margin-top:10px">{items.map((s) => <span class="tag">{s}</span>)}</div></div>
       ))}
     </div>
+  </section>
+  <section>
     <h2>Get in touch</h2>
-    <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.links.linkedin}>LinkedIn</a> · <a href={site.links.github}>GitHub</a></p>
+    <div class="cta" style="margin-top:0">
+      {email && <a class="btn" href={`mailto:${email}`}>Email me</a>}
+      {linkedin && <a class="btn ghost" href={linkedin}>LinkedIn</a>}
+      <a class="btn ghost" href={site.links.github}>GitHub</a>
+    </div>
   </section>
 </Base>

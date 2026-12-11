@@ -2,12 +2,10 @@
 title: "The clustering landscape"
 topic: Machine Learning
 order: 4
+description: "The clustering landscape: partitioning, hierarchical, density and model-based methods."
 ---
 
-Perfect 👍
-Clustering is the **core pillar** of unsupervised learning, so before we touch *any* single algorithm, you should have a **complete mental map** of the space.
-
-Below is the **full, senior-level clustering landscape** — **what exists, why it exists, and what is truly must-know**.
+Clustering is the core of unsupervised learning. This note maps the whole space: what exists, why it exists, and what matters most.
 
 No math yet. No derivations. Just **coverage and structure**.
 
@@ -290,17 +288,3 @@ To learn clustering *properly*:
 👉 Density-based
 👉 GMM
 👉 Evaluation & pitfalls
-
-If you say:
-
-> **“Start with K-Means (deep dive)”**
-
-I’ll walk you through:
-
-* objective function
-* geometry
-* algorithm steps
-* failure modes
-* real-world examples
-
-— exactly like we did with logistic regression.

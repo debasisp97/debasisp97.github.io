@@ -9,10 +9,10 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 <Base title={post.data.title} description={post.data.description}>
-  <article class="prose">
+  <div class="article"><article class="prose">
     <h1>{post.data.title}</h1>
     <p class="muted">{post.data.date.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
     <Content />
     <div class="tags">{post.data.tags.map((t) => <a class="tag" href={`/writing/tags/${t}/`}>{t}</a>)}</div>
-  </article>
+  </article></div>
 </Base>

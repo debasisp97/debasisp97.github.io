@@ -2,10 +2,10 @@
 title: "A map of machine learning algorithm types"
 topic: Machine Learning
 order: 1
+description: "How machine learning methods fit together, and how to choose between them."
 ---
 
-Great — before we go deeper into specific algorithms, let’s make sure your **mental map of ML is clean and structured**.
-I’ll organize this like a **senior DS would think**, not just textbook categories. [link](https://ifoadatascienceresearch.github.io/tutorial/comparison/)
+A structured map of machine learning types, organised by how practitioners choose between them, not by textbook categories. ([source](https://ifoadatascienceresearch.github.io/tutorial/comparison/))
 
 ---
 
@@ -302,12 +302,3 @@ Same algorithm can appear in multiple places:
 
 * Logistic regression → classification, ranking, causal modeling
 * K-Means → clustering, feature engineering
-
----
-
-## ✅ Quick Check (answer in one line)
-
-> Is clustering supervised or unsupervised — and why?
-
-Once you answer, we’ll align your understanding and then go:
-👉 **“Which ML type to use in real-world scenarios”** (very important for interviews & roles)

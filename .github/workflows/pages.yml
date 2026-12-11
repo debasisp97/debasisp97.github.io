@@ -37,6 +37,7 @@ jobs:
           # Optional: Cloudflare Web Analytics token, set under
           # Settings > Secrets and variables > Actions > Variables
           PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
+          SITE_URL: https://debasisp97.github.io
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

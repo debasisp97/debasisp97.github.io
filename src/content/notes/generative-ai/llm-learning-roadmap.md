@@ -2,9 +2,10 @@
 title: "LLM learning roadmap: foundations to agentic systems"
 topic: Generative AI
 order: 2
+description: "A phased roadmap from LLM foundations to production agentic systems."
 ---
 
-Great goal — and since you already have the data science / ML foundation, you can skip a lot of "intro to Python/stats" stuff and go straight for the LLM-specific layer. Here's a structured roadmap, organized in phases from foundations → production-grade agentic systems.
+A roadmap from LLM foundations to production agentic systems, for someone who already has a data science and ML background.
 
 ## Phase 1: Core LLM Foundations
 
@@ -76,5 +77,3 @@ Great goal — and since you already have the data science / ML foundation, you 
 5. Add evaluation + guardrails + observability to one of your projects to make it "production-grade."
 
 This progression mirrors what companies actually hire for — most professional LLM roles today sit at the intersection of Phases 3, 5, 6, and 7 (RAG + agents + eval + production), so if time is limited, prioritize those.
-
-Want me to turn this into a week-by-week study plan with specific resources (courses, papers, repos) for each phase?

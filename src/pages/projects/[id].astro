@@ -11,7 +11,7 @@ const d = project.data;
 const { Content } = await render(project);
 ---
 <Base title={d.title} description={d.summary}>
-  <article class="prose">
+  <div class="article"><article class="prose">
     <h1>{d.title}</h1>
     <p class="muted" style="font-size:19px">{d.summary}</p>
     {d.result && <p><strong>Result:</strong> {d.result}</p>}
@@ -21,5 +21,5 @@ const { Content } = await render(project);
     </p>
     {d.video && <YouTube id={d.video} title={`${d.title} demo`} />}
     <Content />
-  </article>
+  </article></div>
 </Base>

@@ -1,4 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Not found"><section><h1>Page not found</h1><p><a href="/">Go home</a></p></section></Base>
+<Base title="Page not found" noindex>
+  <section class="hero" style="text-align:left">
+    <span class="eyebrow"><span class="dot"></span>404</span>
+    <h1>This page doesn't exist.</h1>
+    <p class="pitch">It may have moved when the site was rebuilt.</p>
+    <div class="cta"><a class="btn" href="/">Go home</a><a class="btn ghost" href="/notes/">Browse notes</a></div>
+  </section>
+</Base>

@@ -1,25 +1,31 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { readingTime, sortTopics, topicSlug, topicColor } from '../../utils/notes';
 const notes = (await getCollection('notes', (n) => !n.data.draft)).sort((a, b) => a.data.order - b.data.order);
-const topics = [...new Set(notes.map((n) => n.data.topic))].sort();
-const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const topics = sortTopics([...new Set(notes.map((n) => n.data.topic))]);
+const words = notes.reduce((s, n) => s + (n.body ?? '').split(/\s+/).length, 0);
 ---
-<Base title="Notes" description="My notes on machine learning, generative AI and Databricks.">
-  <section>
+<Base title="Notes" description="Notes on LLMs, generative AI, machine learning and Databricks.">
+  <section style="margin-top:56px">
+    <span class="eyebrow"><span class="dot"></span>Knowledge base</span>
     <h1>Notes</h1>
-    <p class="muted">A living knowledge base on what I'm learning and using.</p>
-    <div class="tags" style="margin-bottom:12px">{topics.map((t) => <a class="tag" href={`#${slug(t)}`}>{t}</a>)}</div>
-    {topics.map((t) => (
-      <div id={slug(t)} style="margin-top:32px">
-        <h2>{t}</h2>
-        <div class="grid">
-          {notes.filter((n) => n.data.topic === t).map((n) => (
-            <div class="card"><h3><a href={`/notes/${n.id}/`}>{n.data.title}</a></h3>
-              {n.data.description && <p class="muted" style="margin:0">{n.data.description}</p>}</div>
-          ))}
-        </div>
-      </div>
-    ))}
+    <p class="pitch">What I'm learning and using, written up as I go.</p>
+    <p class="mono muted">{notes.length} notes · {topics.length} topics · about {Math.round(words / 1000)}k words</p>
+    <div class="tags" style="margin-top:16px">{topics.map((t) => <a class="tag" href={`#${topicSlug(t)}`}>{t}</a>)}</div>
   </section>
+  {topics.map((t) => (
+    <section id={topicSlug(t)} style="scroll-margin-top:88px">
+      <div class="section-head"><h2>{t}</h2><span class="mono muted">{notes.filter((n) => n.data.topic === t).length} notes</span></div>
+      <div class="grid">
+        {notes.filter((n) => n.data.topic === t).map((n) => (
+          <div class="card topic" style={`--tc:${topicColor[t] ?? 'var(--accent)'}`}>
+            <p class="meta" style="margin-bottom:8px">{readingTime(n.body)} min read</p>
+            <h3><a href={`/notes/${n.id}/`}>{n.data.title}</a></h3>
+            {n.data.description && <p>{n.data.description}</p>}
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
 </Base>

@@ -15,9 +15,14 @@ Then open http://localhost:4321. Changes show up as you save.
 
 ## Change your details
 
-Edit `src/data/site.ts`: name, role, pitch, email, links, work history and skills.
-Put your resume at `public/resume.pdf` and a link-preview image at `public/images/og.png` (1200 × 630).
-Write your About page in `src/pages/about.astro`.
+Edit `src/data/site.ts`: name, role, pitch, email, links, work history, skills and the "Latest" list.
+Placeholder links (example.com, `yourprofile`) stay hidden on the site until you replace them.
+- Resume: put it at `public/resume.pdf` and set `resumeReady: true`.
+- Work page: fill in `work` and set `workReady: true` to show it in the menu.
+- Featured notes: add `featured: true` to a note's front matter.
+- Link-preview image: `public/og.png` (1200 × 630).
+
+Write your About page in `src/pages/about.astro`. The "On GitHub" section on the home page lists your public repos at build time and hides itself if GitHub can't be reached.
 
 ## Add, edit or remove a note
 
@@ -63,7 +68,12 @@ GitHub Actions rebuilds and publishes the site by itself within a couple of minu
 
 ## Hosting
 
-The workflow in `.github/workflows/pages.yml` builds and publishes the site on every push to `main`. In the repo's **Settings > Pages**, **Source** should be **GitHub Actions**.
+Every push to `main` publishes the site in two places:
+
+- **Cloudflare Workers** (main site): Workers Builds rebuilds on each push. In the Worker's **Settings > Build > Variables**, set `SITE_URL` to the Cloudflare address so links and previews use it.
+- **GitHub Pages** (backup): `.github/workflows/pages.yml`. In the repo's **Settings > Pages**, **Source** should be **GitHub Actions**.
+
+A push to any other branch gets a Cloudflare preview address, so you can check changes before merging.
 
 ## Turn on analytics (free)
 
@@ -72,4 +82,5 @@ Cloudflare Web Analytics shows page views, visitors, top pages, countries, where
 1. Sign up free at https://dash.cloudflare.com and open **Web Analytics**.
 2. Add a site, enter `debasisp97.github.io`, and copy the token from the script it shows (the value after `"token":`).
 3. In this repo on GitHub, open **Settings > Secrets and variables > Actions > Variables** and add a variable named `CF_ANALYTICS_TOKEN` with that token.
-4. Push any change, or run the workflow from the **Actions** tab. Views start showing in Cloudflare within a few minutes.
+4. For the Cloudflare site, add the same token as `PUBLIC_CF_ANALYTICS_TOKEN` in the Worker's **Settings > Build > Variables**.
+5. Push any change, or run the workflow from the **Actions** tab. Views start showing in Cloudflare within a few minutes.
