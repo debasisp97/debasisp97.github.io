@@ -2,10 +2,10 @@
 title: "A map of unsupervised learning"
 topic: Machine Learning
 order: 3
+description: "How unsupervised learning is structured: clustering, reduction, density and association."
 ---
 
-Perfect timing 👍
-Before you jump in, here’s a **clean, complete, senior-level map of Unsupervised Learning** — not a random list, but **how the space is actually structured** and **why each piece exists**.
+A map of unsupervised learning: how the field is structured and why each part exists.
 
 Think of unsupervised learning as answering **four different kinds of questions**, not one.
 
@@ -324,15 +324,3 @@ This already covers **80% of industry use cases**.
 6. Anomaly detection
 7. Topic modeling (if NLP)
 8. Evaluation & pitfalls
-
----
-
-## ✅ Checkpoint (One Question Before We Go Deeper)
-
-Answer in **one line**:
-
-> In unsupervised learning, what is more important:
-> **the algorithm** or **the distance representation** — and why?
-
-Once you answer, we’ll start properly with:
-👉 **K-Means from first principles (math + intuition + failure modes)**

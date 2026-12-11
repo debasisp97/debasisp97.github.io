@@ -1,10 +1,11 @@
 ---
-title: "Emergence of NLP: n-gram smoothing"
+title: "Reading list: n-gram smoothing"
 topic: Generative AI
 order: 4
+description: "Links on n-gram smoothing and related NLP techniques."
 ---
 
-N-Gram Smoothing techhnique
+N-gram smoothing techniques
 ----------------------------------
 https://stats.stackexchange.com/questions/297115/zero-counts-in-kneser-ney-smoothing
 https://smithamilli.com/blog/kneser-ney/

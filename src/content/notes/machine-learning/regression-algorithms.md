@@ -2,12 +2,11 @@
 title: "The landscape of regression algorithms"
 topic: Machine Learning
 order: 2
+description: "Regression algorithms beyond deep learning, from linear models to boosting."
+featured: true
 ---
 
-Perfect — let’s go **deep and structured**, the way a **senior DS / ML interviewer or architect** would expect.
-
-Below is the **complete landscape of regression algorithms** you should know **as a seasoned professional**, excluding deep learning.
-I’ll organize this in **conceptual tiers**, not just a flat list, so you understand **when & why** each exists.
+The landscape of regression algorithms outside deep learning, organised in conceptual tiers so it is clear when and why each method exists.
 
 ---
 
@@ -364,14 +363,3 @@ If I had to compress:
 
 > “A strong regression expert isn’t someone who knows many algorithms —
 > but someone who knows **why a simple model works better than a complex one**.”
-
----
-
-If you want next, I can:
-
-* Build a **learning path by difficulty**
-* Map **each regression type to real business problems**
-* Give **interview-level questions**
-* Show **what NOT to focus on**
-
-Just tell me 👍

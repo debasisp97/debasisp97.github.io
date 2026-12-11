@@ -1,0 +1,14 @@
+---
+interface Props { headings: { depth: number; slug: string; text: string }[] }
+const all = Astro.props.headings;
+const top = Math.min(...all.map((h) => h.depth), 6);
+const items = all.filter((h) => h.depth <= top + 1);
+---
+{items.length >= 4 && (
+  <>
+    <aside class="toc" aria-label="On this page">
+      <span class="muted">On this page</span>
+      <ul>{items.map((h) => <li class={h.depth > top ? 'd3' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+    </aside>
+  </>
+)}

@@ -39,6 +39,7 @@ const notes = defineCollection({
     topic: z.string(),
     order: z.number().default(100),
     description: z.string().optional(),
+    featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

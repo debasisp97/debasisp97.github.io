@@ -1,17 +1,40 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Toc from '../../components/Toc.astro';
 import { getCollection, render } from 'astro:content';
+import { readingTime, topicSlug } from '../../utils/notes';
 export async function getStaticPaths() {
-  const notes = await getCollection('notes', (n) => !n.data.draft);
-  return notes.map((n) => ({ params: { id: n.id }, props: { note: n } }));
+  const notes = (await getCollection('notes', (n) => !n.data.draft)).sort((a, b) => a.data.order - b.data.order);
+  return notes.map((n) => {
+    const same = notes.filter((x) => x.data.topic === n.data.topic);
+    const i = same.findIndex((x) => x.id === n.id);
+    return { params: { id: n.id }, props: { note: n, prev: same[i - 1], next: same[i + 1] } };
+  });
 }
-const { note } = Astro.props;
-const { Content } = await render(note);
+const { note, prev, next } = Astro.props;
+const { Content, headings } = await render(note);
+const top = Math.min(...headings.map((h) => h.depth), 6);
+const tocItems = headings.filter((h) => h.depth <= top + 1);
+const hasToc = tocItems.length >= 4;
+const words = (note.body ?? '').split(/\s+/).length;
 ---
-<Base title={note.data.title} description={note.data.description}>
-  <article class="prose">
-    <p><a href="/notes/">Notes</a> · {note.data.topic}</p>
-    <h1>{note.data.title}</h1>
-    <Content />
-  </article>
+<Base title={note.data.title} description={note.data.description} type="article">
+  <div class={`article ${hasToc ? 'has-toc' : ''}`}>
+    <article class="prose">
+      <p class="crumb"><a href="/notes/">Notes</a> / <a href={`/notes/#${topicSlug(note.data.topic)}`}>{note.data.topic}</a></p>
+      <h1 style="margin-top:0.2em;border:0;padding:0;font-size:clamp(2rem,4.5vw,2.75rem)">{note.data.title}</h1>
+      <p class="mono muted">{readingTime(note.body)} min read · {words.toLocaleString('en-IN')} words</p>
+      {hasToc && (
+        <details class="toc-mobile"><summary>On this page</summary>
+          <ul>{tocItems.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </details>
+      )}
+      <Content />
+      <nav class="pager" aria-label="More in this topic">
+        {prev ? <a class="card" href={`/notes/${prev.id}/`} style="text-decoration:none"><span class="meta">← Previous</span><br /><b style="color:var(--text)">{prev.data.title}</b></a> : <span></span>}
+        {next && <a class="card next" href={`/notes/${next.id}/`} style="text-decoration:none"><span class="meta">Next →</span><br /><b style="color:var(--text)">{next.data.title}</b></a>}
+      </nav>
+    </article>
+    <Toc headings={headings} />
+  </div>
 </Base>

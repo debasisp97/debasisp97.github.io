@@ -2,10 +2,10 @@
 title: "Databricks ML Associate, Section 3: Model Development"
 topic: Databricks ML Associate
 order: 3
+description: "Model development with Spark ML and Hyperopt: algorithms, tuning and evaluation."
 ---
 
-Great — **Section 3 (Model Development)** is the **most ML-theory-heavy** part of the Databricks ML Associate exam.
-Below is a **complete, exam-grade study resource**, aligned to **Databricks + Spark ML + Hyperopt**, with:
+Section 3 of the Databricks ML Associate exam: model development with Spark ML and Hyperopt. Covers:
 
 * **Definitions**
 * **When / why to use what**
@@ -424,13 +424,3 @@ RMSE → outliers
 ✔ CV math & reasoning
 ✔ Correct metric choice
 ✔ Bias–variance intuition
-
----
-
-### Next steps (you choose):
-
-* **Rapid-fire MCQs for Section 3**
-* **End-to-end Spark ML pipeline example**
-* **Full-length Databricks ML Associate mock test**
-
-Just tell me 👍

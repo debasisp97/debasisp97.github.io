@@ -2,9 +2,11 @@
 title: "A full-stack map of LLMs and GenAI"
 topic: Generative AI
 order: 1
+description: "The LLM and GenAI stack in layers, with tools and where each shows up in real jobs."
+featured: true
 ---
 
-Below is a **full-stack mental model** of the *LLM / GenAI world*, broken into **clear learning layers**, with **what, why, how deep, tools, and when it’s used in real jobs**.
+A full-stack map of LLM and GenAI work in learning layers: what each layer is, why it matters, how deep to go, the tools, and where it shows up in real jobs.
 
 ---
 
@@ -387,16 +389,3 @@ A **professional GenAI engineer** understands:
 
 * Models ❌ alone
 * **Systems built around models** ✅
-
----
-
-## ✅ If You Want Next
-
-I can:
-
-* Convert this into a **12–16 week learning plan**
-* Map this to **job roles (GenAI Engineer, LLM Engineer, Agent Engineer)**
-* Give **interview questions for each phase**
-* Create a **project-based roadmap with GitHub ideas**
-
-Just tell me how you want to proceed.

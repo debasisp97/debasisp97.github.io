@@ -3,44 +3,115 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostList from '../components/PostList.astro';
 import { getCollection } from 'astro:content';
-import { site } from '../data/site';
-const projects = (await getCollection('projects', (p) => !p.data.draft && p.data.featured))
-  .sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+import { site, focus, skills, updates, githubUser } from '../data/site';
+import { readingTime, sortTopics, topicSlug, topicColor, isPlaceholder } from '../utils/notes';
+import { getRepos } from '../utils/github';
+
 const notes = (await getCollection('notes', (n) => !n.data.draft)).sort((a, b) => a.data.order - b.data.order);
-const topics = [...new Set(notes.map((n) => n.data.topic))].sort();
-const posts = (await getCollection('posts', (p) => !p.data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const topics = sortTopics([...new Set(notes.map((n) => n.data.topic))]);
+const featured = notes.filter((n) => n.data.featured).slice(0, 4);
+const projects = (await getCollection('projects', (p) => !p.data.draft && p.data.featured)).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const repos = await getRepos(githubUser);
+const stack = [...new Set(Object.values(skills).flat())];
+const linkedin = isPlaceholder(site.links.linkedin) ? null : site.links.linkedin;
+const email = isPlaceholder(site.email) ? null : site.email;
+const contactHref = email ? `mailto:${email}` : linkedin ?? site.links.github;
+let n = 0;
+const num = () => String(++n).padStart(2, '0');
 ---
 <Base>
-  <section style="margin-top:56px">
-    <p class="muted" style="margin:0">{site.role}</p>
-    <h1>Hi, I'm {site.name}.</h1>
-    <p style="font-size:20px;max-width:640px" class="muted">{site.pitch}</p>
-    <p style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn" href="/projects/">View projects</a>
-      <a class="btn ghost" href={site.resume}>Download resume</a>
-    </p>
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>{site.role}</span>
+    <h1>Hi, I'm <span class="grad">{site.name}</span>.</h1>
+    <p class="pitch">{site.pitch}</p>
+    <div class="cta">
+      {projects.length > 0
+        ? <a class="btn" href="/projects/">View projects</a>
+        : <a class="btn" href="/notes/">Read my notes</a>}
+      <a class="btn ghost" href={contactHref}>Get in touch</a>
+      {site.resumeReady && <a class="btn ghost" href={site.resume}>Resume</a>}
+    </div>
+    <div class="tags">{['LLMs', 'RAG', 'GenAI', 'Databricks', 'MLflow', 'Spark ML'].map((t) => <span class="tag">{t}</span>)}</div>
+    <div class="stats">
+      <div class="stat"><b>{notes.length}</b><span>technical notes</span></div>
+      <div class="stat"><b>{topics.length}</b><span>topics</span></div>
+      <div class="stat"><b>{notes.reduce((s, x) => s + readingTime(x.body), 0)} min</b><span>of reading</span></div>
+    </div>
   </section>
+
+  <section>
+    <div class="section-head"><h2><span class="mono muted">{num()}.</span> What I focus on</h2></div>
+    <div class="grid">
+      {focus.map((f) => <div class="card"><h3>{f.title}</h3><p>{f.text}</p></div>)}
+    </div>
+    <div class="tags" style="margin-top:18px">{stack.map((s) => <span class="tag">{s}</span>)}</div>
+  </section>
+
   {projects.length > 0 && (
     <section>
-      <h2>Featured projects</h2>
+      <div class="section-head"><h2><span class="mono muted">{num()}.</span> Featured projects</h2><a href="/projects/">All projects →</a></div>
       <div class="grid">{projects.map((p) => <ProjectCard project={p} />)}</div>
     </section>
   )}
+
+  <section>
+    <div class="section-head"><h2><span class="mono muted">{num()}.</span> Featured notes</h2><a href="/notes/">All {notes.length} notes →</a></div>
+    <div class="grid">
+      {featured.map((f) => (
+        <div class="card topic" style={`--tc:${topicColor[f.data.topic] ?? 'var(--accent)'}`}>
+          <p class="meta" style="margin-bottom:8px">{f.data.topic} · {readingTime(f.body)} min read</p>
+          <h3><a href={`/notes/${f.id}/`}>{f.data.title}</a></h3>
+          {f.data.description && <p>{f.data.description}</p>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2><span class="mono muted">{num()}.</span> Topics</h2></div>
+    <div class="grid">
+      {topics.map((t) => (
+        <div class="card topic" style={`--tc:${topicColor[t] ?? 'var(--accent)'}`}>
+          <p class="meta" style="margin-bottom:8px">{notes.filter((x) => x.data.topic === t).length} notes</p>
+          <h3><a href={`/notes/#${topicSlug(t)}`}>{t} <span class="arrow">→</span></a></h3>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {repos.length > 0 && (
+    <section>
+      <div class="section-head"><h2><span class="mono muted">{num()}.</span> On GitHub</h2><a href={site.links.github}>Profile →</a></div>
+      <div class="grid">
+        {repos.map((r) => (
+          <div class="card">
+            <h3><a href={r.url}>{r.name}</a></h3>
+            {r.description && <p>{r.description}</p>}
+            <p class="meta" style="margin-top:10px">{[r.language, r.stars ? `★ ${r.stars}` : null].filter(Boolean).join(' · ')}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
   {posts.length > 0 && (
     <section>
-      <h2>Latest posts</h2>
+      <div class="section-head"><h2><span class="mono muted">{num()}.</span> Latest posts</h2><a href="/writing/">All posts →</a></div>
       <PostList posts={posts} />
     </section>
   )}
+
   <section>
-    <h2>Notes</h2>
-    <p class="muted">What I'm learning and using, written up as I go.</p>
-    <div class="grid">
-      {topics.map((t) => (
-        <div class="card"><h3><a href={`/notes/#${t.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{t}</a></h3>
-          <p class="muted" style="margin:0">{notes.filter((n) => n.data.topic === t).length} notes</p></div>
-      ))}
+    <div class="section-head"><h2><span class="mono muted">{num()}.</span> Latest</h2></div>
+    <div class="timeline">
+      {updates.map((u) => <div class="item"><span class="mono muted">{u.date}</span><p style="margin:2px 0 0">{u.text}</p></div>)}
     </div>
+  </section>
+
+  <section class="card" style="text-align:center;padding:40px 24px">
+    <h2>Hiring for ML, LLM or data science roles?</h2>
+    <p class="muted" style="max-width:52ch;margin:0 auto 20px">I'd be glad to talk about how I can help your team.</p>
+    <a class="btn" href={contactHref}>Get in touch</a>
   </section>
 </Base>

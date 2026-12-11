@@ -2,10 +2,11 @@
 title: "End-to-end PySpark ML pipeline on Databricks"
 topic: Databricks ML Associate
 order: 5
+description: "A complete PySpark ML pipeline with Unity Catalog and MLflow, start to finish."
+featured: true
 ---
 
-Perfect capstone question 👍
-Below is a **complete, end-to-end PySpark ML pipeline** written **exactly in the Databricks ML Associate + Unity Catalog + MLflow way**.
+An end-to-end PySpark ML pipeline built the Databricks way, with Unity Catalog and MLflow.
 
 This is **production-grade**, **exam-aligned**, and reusable.
 
@@ -349,15 +350,4 @@ Reuse → No skew
 Alias → Champion
 ```
 
----
-
-## 🎯 This single example covers ~40–50% of the exam concepts
-
-If you want next, I can:
-
-* Convert this into **MCQs**
-* Show **AutoML → Feature Store → Serving**
-* Do a **full mock exam**
-* Or give you a **1-page final revision sheet**
-
-Just tell me 👍
+🎯 **This single example covers about 40–50% of the exam concepts.**

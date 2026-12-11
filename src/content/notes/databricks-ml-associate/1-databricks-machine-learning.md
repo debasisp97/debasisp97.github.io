@@ -2,12 +2,11 @@
 title: "Databricks ML Associate, Section 1: Databricks Machine Learning"
 topic: Databricks ML Associate
 order: 1
+description: "Databricks ML workflows: AutoML, Feature Store, MLflow tracking and the model registry."
+featured: true
 ---
 
-Absolutely — below is **Section 1: Databricks Machine Learning**, written as a **complete, exam-grade study resource**.
-This is the **most important section** of the Databricks ML Associate exam.
-
-I’ll cover **every bullet you listed**, with:
+Study notes for Section 1 of the Databricks Machine Learning Associate exam, the most heavily weighted section. Each topic covers:
 
 * **What / Why / How**
 * **Databricks-native code**
@@ -445,13 +444,3 @@ Aliases → champion/challenger
 ✔ UC Registry vs workspace registry
 ✔ AutoML strengths
 ✔ Databricks MLOps best practices
-
----
-
-### Next steps (you choose):
-
-* **Section 2 – Data Processing**
-* **Rapid-fire MCQs for Section 1**
-* **End-to-end AutoML → Feature Store → Serving walkthrough**
-
-Just tell me 👍

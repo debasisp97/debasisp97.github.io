@@ -2,10 +2,10 @@
 title: "Databricks ML Associate, Section 4: Model Deployment"
 topic: Databricks ML Associate
 order: 4
+description: "Deploying models on Databricks: batch, streaming and real-time serving with MLflow."
 ---
 
-Perfect.
-Below is **Section 4 – Model Deployment** written as a **complete study resource for the Databricks Machine Learning Associate**, from the perspective of a **Databricks ML practitioner** (not Azure ML, not generic ML).
+Section 4 of the Databricks ML Associate exam: model deployment, from a Databricks practitioner's view (not Azure ML or generic MLOps).
 
 This is **exam-oriented**, but also **practical**, with:
 
@@ -471,13 +471,3 @@ Split traffic → A/B testing
 ✔ Knowing Databricks-native tools
 ✔ Understanding trade-offs
 ✔ Recognizing MLflow deployment patterns
-
----
-
-### Next steps (you choose):
-
-* **Section 3 – Model Development (algorithms, tuning, metrics)**
-* **Rapid-fire MCQs for Section 4**
-* **End-to-end MLflow → Serving workflow walkthrough**
-
-Just tell me 👍

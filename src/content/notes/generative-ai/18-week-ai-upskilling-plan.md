@@ -2,8 +2,8 @@
 title: "18-week AI upskilling plan"
 topic: Generative AI
 order: 3
+description: "An 18-week AI upskilling plan, week by week, for someone who already knows ML and Python."
 ---
-
 
 # 18 weeks Plan for AI upskilling
 
@@ -504,14 +504,3 @@ If you complete this plan:
 * You can work in **DS, ML, AI, GenAI, Agent roles**
 
 This roadmap is **industry-aligned, future-proof, and senior-ready**.
-
----
-
-## Next Step (Choose One)
-
-1️⃣ Convert this into **daily tasks**
-2️⃣ Map this to **job descriptions you’re targeting**
-3️⃣ Create **GitHub repo structure + project ideas**
-4️⃣ Do **mock interview questions per phase**
-
-Tell me what you want next, and we’ll execute.

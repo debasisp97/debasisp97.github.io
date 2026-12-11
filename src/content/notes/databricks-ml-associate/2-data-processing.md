@@ -2,12 +2,10 @@
 title: "Databricks ML Associate, Section 2: Data Processing"
 topic: Databricks ML Associate
 order: 2
+description: "Data processing for ML on Spark: cleaning, imputation, encoding and feature engineering."
 ---
 
-Perfect — **Section 2 (Data Processing)** is very hands-on and **heavily tested** in the Databricks ML Associate exam.
-Below is a **complete, exam-grade study guide** with **definitions, why/when/how, Spark code, pros/cons, and traps**.
-
-You can use this as **final revision notes**.
+Section 2 of the Databricks ML Associate exam: data processing. Definitions, when to use each technique, Spark code, trade-offs and common exam traps.
 
 ---
 
@@ -407,13 +405,3 @@ Log → skew reduction
 ✔ Understanding *why*, not just *how*
 ✔ Spark-native processing
 ✔ Avoiding common ML mistakes
-
----
-
-### Next steps (your choice):
-
-* **Section 3 – Model Development (algorithms, tuning, metrics)**
-* **Rapid MCQs for Section 2**
-* **End-to-end EDA → Feature Engineering example**
-
-Just tell me 👍
