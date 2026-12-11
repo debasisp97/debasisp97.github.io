@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+interface Props { title?: string; description?: string }
+const { title, description = site.pitch } = Astro.props;
+// Cloudflare Web Analytics (free). See README: 'Turn on analytics'.
+const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/images/og.png', Astro.site)} />
+    <link rel="icon" href="/favicon.svg" />
+    {cfToken && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>
+    )}
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="nav">
+        <a class="brand" href="/">{site.name}</a>
+        <a href="/projects/">Projects</a>
+        <a href="/notes/">Notes</a>
+        <a href="/writing/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="/work/">Work</a>
+        <a href={site.resume}>Resume</a>
+      </nav>
+      <main><slot /></main>
+      <footer>
+        <a href={`mailto:${site.email}`}>{site.email}</a> ·
+        <a href={site.links.github}>GitHub</a> ·
+        <a href={site.links.linkedin}>LinkedIn</a>
+      </footer>
+    </div>
+  </body>
+</html>

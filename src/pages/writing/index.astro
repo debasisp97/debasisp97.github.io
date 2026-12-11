@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+<Base title="Blog" description="Notes and posts on the topics I work on.">
+  <section>
+    <h1>Blog</h1>
+    <div class="tags" style="margin-bottom:20px">{tags.map((t) => <a class="tag" href={`/writing/tags/${t}/`}>{t}</a>)}</div>
+    {posts.length > 0 ? <PostList posts={posts} /> : <p>Posts are on the way. Meanwhile, see my <a href="/notes/">notes</a>.</p>}
+  </section>
+</Base>

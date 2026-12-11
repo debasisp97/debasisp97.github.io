@@ -1,0 +1,13 @@
+---
+// Usage in a .mdx file:  <Embed src="https://yourname-agent.hf.space" title="Live agent" />
+// Works for Hugging Face Spaces, Streamlit apps, Loom, CodePen and most embeddable tools.
+interface Props { src: string; title?: string; height?: number }
+const { src, title = 'Live demo', height = 640 } = Astro.props;
+---
+<div style="margin:1.5em 0">
+  <iframe src={src} title={title} loading="lazy"
+    style={`width:100%;height:${height}px;border:1px solid var(--line);border-radius:12px`}></iframe>
+  <p class="muted" style="font-size:14px;margin:6px 0 0">
+    Free demos can take a few seconds to wake up. <a href={src} target="_blank" rel="noopener">Open in a new tab</a>
+  </p>
+</div>

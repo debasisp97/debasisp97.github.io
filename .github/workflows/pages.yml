@@ -1,4 +1,4 @@
-name: Deploy MkDocs site to GitHub Pages
+name: Deploy site to GitHub Pages
 
 on:
   push:
@@ -18,28 +18,30 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.11"
+          node-version: "22"
+          cache: npm
 
       - name: Install dependencies
-        run: |
-          pip install mkdocs mkdocs-material
+        run: npm ci
 
-      - name: Build MkDocs site
-        run: |
-          mkdocs build
+      - name: Build site
+        run: npm run build
+        env:
+          # Optional: Cloudflare Web Analytics token, set under
+          # Settings > Secrets and variables > Actions > Variables
+          PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist
 
   deploy:
     environment:
@@ -47,7 +49,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
-
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

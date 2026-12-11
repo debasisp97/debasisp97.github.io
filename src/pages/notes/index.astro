@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const notes = (await getCollection('notes', (n) => !n.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const topics = [...new Set(notes.map((n) => n.data.topic))].sort();
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<Base title="Notes" description="My notes on machine learning, generative AI and Databricks.">
+  <section>
+    <h1>Notes</h1>
+    <p class="muted">A living knowledge base on what I'm learning and using.</p>
+    <div class="tags" style="margin-bottom:12px">{topics.map((t) => <a class="tag" href={`#${slug(t)}`}>{t}</a>)}</div>
+    {topics.map((t) => (
+      <div id={slug(t)} style="margin-top:32px">
+        <h2>{t}</h2>
+        <div class="grid">
+          {notes.filter((n) => n.data.topic === t).map((n) => (
+            <div class="card"><h3><a href={`/notes/${n.id}/`}>{n.data.title}</a></h3>
+              {n.data.description && <p class="muted" style="margin:0">{n.data.description}</p>}</div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+</Base>

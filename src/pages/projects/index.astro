@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Projects" description="Projects, live demos and AI agents.">
+  <section>
+    <h1>Projects and demos</h1>
+    <p class="muted">What I built, why, and what it changed. Most have a live demo or a video.</p>
+    {projects.length > 0
+      ? <div class="grid">{projects.map((p) => <ProjectCard project={p} />)}</div>
+      : <p>Projects and live demos are on the way. Meanwhile, see my <a href="/notes/">notes</a>.</p>}
+  </section>
+</Base>
