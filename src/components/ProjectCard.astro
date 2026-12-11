@@ -1,0 +1,14 @@
+---
+const { project } = Astro.props;
+const d = project.data;
+---
+<div class="card">
+  <h3><a href={`/projects/${project.id}/`}>{d.title}</a></h3>
+  <p class="muted" style="margin:0 0 6px">{d.summary}</p>
+  {d.result && <p style="margin:0 0 6px;font-weight:600">{d.result}</p>}
+  <div class="tags">
+    {d.demo && <a class="tag" href={d.demo}>Live demo</a>}
+    {d.code && <a class="tag" href={d.code}>Code</a>}
+    <a class="tag" href={`/projects/${project.id}/`}>Write-up</a>
+  </div>
+</div>

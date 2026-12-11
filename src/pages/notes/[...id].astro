@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', (n) => !n.data.draft);
+  return notes.map((n) => ({ params: { id: n.id }, props: { note: n } }));
+}
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+<Base title={note.data.title} description={note.data.description}>
+  <article class="prose">
+    <p><a href="/notes/">Notes</a> · {note.data.topic}</p>
+    <h1>{note.data.title}</h1>
+    <Content />
+  </article>
+</Base>

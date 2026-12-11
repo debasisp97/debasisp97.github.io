@@ -1,0 +1,13 @@
+---
+const { posts } = Astro.props;
+---
+<div class="grid">
+  {posts.map((p) => (
+    <div class="card">
+      <h3><a href={`/writing/${p.id}/`}>{p.data.title}</a></h3>
+      <p class="muted" style="margin:0;font-size:15px">{p.data.date.toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}</p>
+      <p style="margin:6px 0 0">{p.data.description}</p>
+      <div class="tags">{p.data.tags.map((t) => <a class="tag" href={`/writing/tags/${t}/`}>{t}</a>)}</div>
+    </div>
+  ))}
+</div>

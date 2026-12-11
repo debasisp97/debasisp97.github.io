@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, skills } from '../data/site';
+---
+<Base title="About">
+  <section>
+    <h1>About me</h1>
+    <p>I'm a data scientist working on machine learning and data-driven problem solving. My interests are applied machine learning, deep learning and generative AI systems.</p>
+    <p>This site is my living knowledge base and portfolio.</p>
+    <!-- TODO: add the kind of role you want next, and one human detail about you. -->
+    <h2>Skills</h2>
+    <div class="grid">
+      {Object.entries(skills).map(([group, items]) => (
+        <div class="card"><h3>{group}</h3><div class="tags">{items.map((s) => <span class="tag">{s}</span>)}</div></div>
+      ))}
+    </div>
+    <h2>Get in touch</h2>
+    <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.links.linkedin}>LinkedIn</a> · <a href={site.links.github}>GitHub</a></p>
+  </section>
+</Base>
